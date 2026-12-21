@@ -25,42 +25,55 @@ export default function Home() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      <nav className="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact" className="nav-cta">Contact</a>
+      </nav>
       <main id="main">
         <Hero />
 
-        <section id="work" className="section wrap">
-          <h2>Selected work</h2>
-          <div className="projects">
-            {projects.map((p) => (
-              <article key={p.id} className={`project project-${p.id}`}>
-                <ProjectVisual id={p.id} />
-                <div className="project-body">
+        <section id="work" className="work wrap">
+          <h2 className="big">Selected work</h2>
+          <div className="deck">
+            {projects.map((p, i) => (
+              <article key={p.id} className={`panel panel-${p.id}`} style={{ "--i": i } as React.CSSProperties}>
+                <div className="panel-body">
                   <div>
+                    <p className="role">{p.role}</p>
                     <h3>{p.name}</h3>
-                    <p className="meta">{[p.role, p.place].filter(Boolean).join(", ")}</p>
                     <p className="summary">{p.summary}</p>
                   </div>
                   <div>
-                    <ul className="points">
-                      {p.points.map((x) => <li key={x}>{x}</li>)}
-                    </ul>
+                    {p.points.length > 0 && (
+                      <ul className="points">
+                        {p.points.map((x) => <li key={x}>{x}</li>)}
+                      </ul>
+                    )}
                     <ul className="tags" aria-label="Technology">
                       {p.tech.map((t) => <li key={t}>{t}</li>)}
                     </ul>
+                    {p.url && (
+                      <a className="visit" href={p.url} target="_blank" rel="noreferrer">
+                        Visit {new URL(p.url).hostname.replace("www.", "")}
+                      </a>
+                    )}
                   </div>
                 </div>
+                <ProjectVisual id={p.id} />
               </article>
             ))}
           </div>
-          <p className="note">Images are illustrations, not screenshots of the client products.</p>
+          <p className="note">
+            {new Intl.ListFormat("en").format(projects.filter((p) => p.renamed).map((p) => p.name))} are stand-in names, used to
+            protect client confidentiality. Images are illustrations, not product screenshots.
+          </p>
         </section>
 
         <section id="services" className="services">
-          <div className="wrap section split">
-            <div className="split-head">
-              <h2>What I can do for you</h2>
-              <a className="button button-light" href="#contact">Start a project</a>
-            </div>
+          <div className="wrap section">
+            <h2 className="big">What I can do for you</h2>
             <dl className="service-list">
               {services.map((s) => (
                 <div key={s.title}>
@@ -109,7 +122,7 @@ export default function Home() {
         <section id="contact" className="contact">
           <div className="wrap section split">
             <div className="split-head">
-              <h2>Tell me what you’re building</h2>
+              <h2 className="big">Tell me what you’re building</h2>
               <p>A few lines are enough: what it is, who it’s for, and where you’re stuck.</p>
               {contact.email && <a className="email" href={`mailto:${contact.email}`}>{contact.email}</a>}
               {links.length > 0 && (

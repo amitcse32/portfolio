@@ -23,12 +23,16 @@ export const person = {
     "Senior UI developer with 13+ years of experience building fast, accessible web and mobile apps with React, Next.js, TypeScript and Node.js.",
 };
 
-export type ProjectId = "wallet" | "land" | "ticket" | "chat" | "offers";
+export type ProjectId =
+  | "wallet" | "journey" | "quiz" | "land" | "ticket" | "tag" | "chat" | "offers";
 
 export type Project = {
   id: ProjectId;
   name: string;
-  place?: string;
+  /** Set for projects shown under their real name. */
+  url?: string;
+  /** True when the client's name has been replaced. */
+  renamed?: boolean;
   role: string;
   summary: string;
   points: string[];
@@ -38,22 +42,40 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "wallet",
-    name: "Smart Solutions",
-    place: "Iceland",
-    role: "Fullstack engineer",
+    name: "Aurora Pass",
+    renamed: true,
+    role: "Fullstack engineer, Iceland",
     summary: "Public services moved onto the phone: digital ID cards, tickets and wallet passes.",
     points: [
       "Built the digital ID cards and wallet services in Next.js and React",
       "Made modular components for ticketing and identity verification",
       "Hosted it on AWS with secure data exchange, improving performance and security",
     ],
-    tech: ["React", "Next.js", "React Native", "AWS"],
+    tech: ["Next.js", "React", "React Native", "AWS"],
+  },
+  {
+    id: "journey",
+    name: "LeadHerself",
+    url: "https://www.leadherself.com/",
+    role: "Frontend developer",
+    summary: "A career growth platform that helps women build confidence through guided journeys, assessments and practical exercises.",
+    points: [],
+    tech: ["Next.js"],
+  },
+  {
+    id: "quiz",
+    name: "Trim",
+    url: "https://gettrim.co.uk/",
+    role: "Frontend developer, United Kingdom",
+    summary: "An online weight-loss service with UK-registered clinicians, from the eligibility quiz to progress tracking.",
+    points: [],
+    tech: ["Next.js"],
   },
   {
     id: "land",
-    name: "My Outdoor Agent",
-    place: "USA",
-    role: "Frontend and integration engineer",
+    name: "Wildmere",
+    renamed: true,
+    role: "Frontend and integration engineer, USA",
     summary: "A GIS application that layers land data over aerial imagery.",
     points: [
       "Delivered a responsive map interface with real-time rendering",
@@ -64,9 +86,9 @@ export const projects: Project[] = [
   },
   {
     id: "ticket",
-    name: "Central Tickets",
-    place: "United Kingdom",
-    role: "Fullstack developer",
+    name: "Velvet Row",
+    renamed: true,
+    role: "Fullstack developer, United Kingdom",
     summary: "A members’ app that fills empty seats at live events with discounted tickets.",
     points: [
       "Built the cross-platform mobile app",
@@ -76,10 +98,20 @@ export const projects: Project[] = [
     tech: ["React Native", "Node.js", "PostgreSQL"],
   },
   {
+    // wooftag.com was offline when this was written. Add a fuller summary and
+    // url: "https://wooftag.com/" once the site is back.
+    id: "tag",
+    name: "Woof Tag",
+    role: "Frontend developer",
+    summary: "The web frontend for Woof Tag, built in Next.js.",
+    points: [],
+    tech: ["Next.js"],
+  },
+  {
     id: "chat",
-    name: "BanyanWay",
-    place: "USA",
-    role: "Lead frontend developer",
+    name: "Marigold",
+    renamed: true,
+    role: "Lead frontend developer, USA",
     summary: "A matchmaking app for the Indian diaspora.",
     points: [
       "Led development of a modular React Native codebase",
@@ -89,14 +121,15 @@ export const projects: Project[] = [
   },
   {
     id: "offers",
-    name: "Xpirient Cash",
+    name: "Goldleaf",
+    renamed: true,
     role: "Backend engineer",
     summary: "A members-only app for partner discounts.",
     points: [
-      "Engineered the backend and integrated Shopping Boss offers",
+      "Engineered the backend and integrated a partner-offers API",
       "Managed the full lifecycle, including deployment and support",
     ],
-    tech: ["Java", "Shopping Boss API"],
+    tech: ["Java", "REST APIs"],
   },
 ];
 

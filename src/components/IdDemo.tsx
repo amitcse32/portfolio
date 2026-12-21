@@ -23,6 +23,7 @@ export function IdDemo() {
     if (e.pointerType !== "mouse" || !card.current) return;
     const r = e.currentTarget.getBoundingClientRect();
     card.current.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 16}deg`);
+    card.current.style.setProperty("--shine", `${((e.clientX - r.left) / r.width) * 100}%`);
     card.current.style.setProperty("--rx", `${(0.5 - (e.clientY - r.top) / r.height) * 16}deg`);
   }
 
@@ -58,6 +59,7 @@ export function IdDemo() {
               <path key={y} d={`M0 ${y}Q50 ${y - 20} 100 ${y}T200 ${y}T300 ${y}T400 ${y}`} />
             ))}
           </svg>
+          <span className="id-foil" aria-hidden="true" />
           <span className="id-scan" aria-hidden="true" />
         </div>
       </div>
